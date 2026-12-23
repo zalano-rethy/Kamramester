@@ -1,0 +1,161 @@
+1|dairy|Fresh milk, 2.8%
+2|dairy|Fresh milk, 1.5%
+3|dairy|UHT milk, 2.8%
+4|dairy|UHT milk, 1.5%
+5|dairy|Sour cream, 20%
+6|dairy|Sour cream, 12%
+7|dairy|Plain yoghurt
+8|dairy|Kefir
+9|dairy|Curd cheese (túró)
+10|dairy|Trappista cheese, block
+11|dairy|Margarine
+12|dairy|Butter
+13|dairy|Butter spread
+14|dairy|Eggs
+15|meat|Pork leg
+16|meat|Pork loin
+17|meat|Whole chicken
+18|meat|Chicken breast fillet
+19|meat|Chicken legs
+20|meat|Chicken wings
+21|meat|Turkey breast fillet
+22|meat|Lard
+23|meat|Frankfurters (virsli)
+24|meat|Bologna sausage (párizsi)
+25|meat|Winter salami
+26|meat|Turkey ham
+27|meat|Pork ham
+28|veg|Apples
+29|veg|Pears
+30|veg|Strawberries
+31|veg|Bananas
+32|veg|Lemons
+33|veg|Oranges
+34|veg|Tomatoes
+35|veg|Peppers
+36|veg|Carrots
+37|veg|Parsley root
+38|veg|Cucumber
+39|veg|Garlic
+40|veg|Onions
+41|veg|Potatoes
+42|veg|New potatoes
+43|veg|Cabbage
+44|veg|Savoy cabbage
+45|veg|Cauliflower
+46|bread|White bread
+47|bread|Semi-brown bread
+48|bread|Wholemeal bread
+49|bread|Rye bread
+50|pantry|Pasta
+51|pantry|Sunflower oil
+52|pantry|Plain flour
+53|pantry|Strudel flour
+54|pantry|Granulated sugar
+55|pantry|Icing sugar
+56|pantry|Canned sweetcorn
+57|pantry|Pickled gherkins
+58|pantry|Plain biscuits
+59|pantry|Frozen peas
+60|pantry|Frozen chips
+61|drinks|Orange juice
+62|drinks|Apple juice
+63|dairy|Baking margarine
+64|meat|Beef shank
+67|drinks|Mineral water
+68|drinks|Plant-based drinks
+69|free|Lactose-free milk
+70|free|Lactose-free sour cream
+71|free|Lactose-free plain yoghurt
+72|free|Lactose-free kefir
+73|free|Lactose-free curd cheese
+74|free|Lactose-free trappista cheese
+75|free|Lactose-free margarine
+76|free|Lactose-free butter
+77|free|Lactose-free butter spread
+78|free|Vegan sour cream alternative
+79|free|Gluten-free bread
+80|free|Gluten-free pasta
+81|dairy|Cooking cream
+82|dairy|Whipping cream
+83|free|Plant-based cream alternative
+84|dairy|Fruit yoghurt
+85|meat|Minced pork
+86|meat|Minced beef
+87|meat|Pork silverside (fehérpecsenye)
+88|meat|Dry sausage (kolbász)
+89|meat|Császár bacon
+90|meat|Kolozsvári bacon
+91|meat|Carp slices
+92|meat|Catfish fillet
+93|meat|Sea fish fillet
+94|bread|Bread rolls (zsemle)
+95|pantry|Rice
+96|pantry|Lentils
+97|veg|Broccoli
+98|pantry|Frozen broccoli
+99|free|Gluten-free flour
+100|pantry|Peanuts
+101|drinks|Ground coffee
+102|drinks|Tea
+103|pantry|Cocoa powder, 10-12%
+104|pantry|Cocoa powder, 20-22%
+105|dairy|Trappista cheese, portioned
+106|dairy|Trappista cheese, sliced
+107|dairy|Emmental
+108|dairy|Cheddar
+109|dairy|Gouda
+110|dairy|Edam
+111|dairy|Camembert
+112|dairy|Brie
+113|dairy|Feta-style cheese
+114|dairy|Mozzarella
+115|dairy|Processed cheese
+116|dairy|Curd snack bar (túródesszert)
+117|free|Lactose-free curd snack bar
+118|meat|Pork ribs
+119|meat|Pork neck
+120|pantry|Extra virgin olive oil
+121|pantry|Olive pomace oil
+122|drinks|Coffee beans
+123|baby|Baby food puree
+124|baby|Baby cereal
+125|baby|Infant formula
+126|home|Toilet paper
+127|home|Kitchen roll
+128|home|Paper tissues
+129|home|Aluminium foil
+130|home|Washing powder
+131|home|Liquid laundry detergent
+132|home|Laundry capsules
+133|home|Fabric softener
+134|home|Washing-up liquid
+135|home|Dishwasher tablets
+136|home|Cream cleaner
+137|home|All-purpose cleaner
+138|care|Liquid soap
+139|care|Bar soap
+140|care|Hand sanitiser gel
+141|care|Shampoo
+142|baby|Baby shampoo
+143|care|Shower gel
+144|baby|Baby bath
+145|care|Toothpaste
+146|baby|Children's toothpaste
+147|care|Toothbrush
+148|baby|Children's toothbrush
+149|care|Body lotion
+150|baby|Baby lotion
+151|care|Roll-on deodorant
+152|care|Antiperspirant stick
+153|care|Deodorant spray
+154|care|Disposable razors
+155|care|Razor blade refills
+156|care|Shaving foam
+157|care|Shaving gel
+158|care|Sanitary pads
+159|care|Panty liners
+160|care|Tampons
+161|baby|Nappies
+162|baby|Nappy pants
+163|baby|Talcum powder

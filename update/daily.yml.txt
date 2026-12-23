@@ -1,0 +1,46 @@
+name: Daily prices
+
+on:
+  schedule:
+    - cron: "17 4 * * *"    # every day 04:17 UTC, early morning in Hungary
+  workflow_dispatch:         # adds the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Get today's prices and rebuild the data
+        run: |
+          curl -fsSL --retry 5 --retry-delay 30 -o /tmp/prices.xlsx https://cdnarfigyeloprodweu.azureedge.net/excel/arfigyelo_napi_termekadatok.xlsx
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q openpyxl==3.1.5
+          /tmp/venv/bin/python -I update/build.py /tmp/prices.xlsx update/cats_en.txt .
+          mkdir _site
+          cp index.html app.js meta.json products.json *.svg *.png _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Note the price date in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- products.json
+          git add meta.json
+          git diff --cached --quiet || { git commit -m "Prices updated"; git push; }
