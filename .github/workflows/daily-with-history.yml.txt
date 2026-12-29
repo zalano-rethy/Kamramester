@@ -1,0 +1,94 @@
+name: Daily prices
+
+on:
+  schedule:                  # five tries a day, because GitHub sometimes starts late or skips one
+    - cron: "23 3 * * *"
+    - cron: "41 6 * * *"
+    - cron: "23 10 * * *"
+    - cron: "41 14 * * *"
+    - cron: "23 19 * * *"
+  workflow_dispatch:         # adds the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download today's prices
+        run: |
+          curl -fsSL --retry 5 --retry-delay 30 -o /tmp/prices.xlsx https://cdnarfigyeloprodweu.azureedge.net/excel/arfigyelo_napi_termekadatok.xlsx
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q openpyxl==3.1.5
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Save a dated copy in the history folder
+        id: save
+        run: |
+          cat > /tmp/save.py <<'PY'
+          # Keeps every row and column of the day's file as history/YEAR/DATE.csv.gz
+          import csv, datetime, gzip, io, json, os, re, shutil, warnings
+          import openpyxl
+          warnings.simplefilter("ignore")
+          src = "/tmp/prices.xlsx"
+          try:
+              ws = openpyxl.load_workbook(src).worksheets[0]
+              date = re.search(r"\d{4}-\d\d-\d\d", ws.title).group()
+              rows = list(ws.iter_rows(values_only=True))
+              assert len(rows) > 1000, "too few rows"
+              text = io.StringIO()
+              csv.writer(text, lineterminator="\n").writerows(rows)
+              data = gzip.compress(text.getvalue().encode("utf-8"), 9, mtime=0)
+              path = f"history/{date[:4]}/{date}.csv.gz"
+          except Exception as e:  # the file changed shape: keep the original instead of losing the day
+              print("Saving the original file instead:", e)
+              date = datetime.date.today().isoformat()
+              data = open(src, "rb").read()
+              path = f"history/{date[:4]}/{date}-original.xlsx"
+          if os.path.exists(path):
+              print("Already saved:", path)
+          else:
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              open(path, "wb").write(data)
+              print("Saved:", path, len(data), "bytes")
+          shown = json.load(open("meta.json", encoding="utf-8"))["date"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+              o.write(f"date={date}\nnewer={'true' if date != shown else 'false'}\n")
+          PY
+          /tmp/venv/bin/python -I /tmp/save.py
+          git add history
+          git diff --cached --quiet || { git commit -q -m "Saved the day's prices"; git pull -q --rebase; git push -q; }
+      - name: Rebuild the site's data
+        id: build
+        if: steps.save.outputs.newer == 'true' || github.event_name != 'schedule'
+        run: |
+          /tmp/venv/bin/python -I update/build.py /tmp/prices.xlsx update/cats_en.txt .
+          mkdir _site
+          cp index.html app.js meta.json products.json *.svg *.png _site/
+      - uses: actions/configure-pages@v5
+        if: steps.build.outcome == 'success'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.build.outcome == 'success'
+        with:
+          path: _site
+      - id: deployment
+        if: steps.build.outcome == 'success'
+        uses: actions/deploy-pages@v4
+      - name: Note the price date in the repository
+        if: steps.build.outcome == 'success'
+        run: |
+          git checkout -- products.json
+          git add meta.json
+          git diff --cached --quiet || { git commit -q -m "Site updated"; git pull -q --rebase; git push -q; }
